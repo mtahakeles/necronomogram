@@ -34,7 +34,7 @@ Key design decisions carried into the tasks:
 
 ## Tasks
 
-- [ ] 1. Project scaffold, npm scripts, and Kiro hooks
+- [x] 1. Project scaffold, npm scripts, and Kiro hooks
   - Create the Vite + React 18 + TypeScript project at the workspace root with
     `tsconfig.json` (strict, `noUncheckedIndexedAccess: true`), `vite.config.ts`,
     `.eslintrc.cjs`, `.prettierrc`, and a minimal `src/main.tsx` entry so the build

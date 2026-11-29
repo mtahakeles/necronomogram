@@ -7,7 +7,7 @@
       "trigger": "PreToolUse",
       "action": { "type": "command", "command": "npm run hook:guard --silent" },
       "timeout": 20,
-      "enabled": false
+      "enabled": true
     }
   ]
 }
