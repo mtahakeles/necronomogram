@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify after every spec task",
+      "description": "Type-check, lint and run all tests (1,000 runs per property) after each spec task, so a task is only 'done' when the whole suite is green.",
+      "trigger": "PostTaskExec",
+      "action": { "type": "command", "command": "npm run verify --silent" },
+      "timeout": 600
+    }
+  ]
+}

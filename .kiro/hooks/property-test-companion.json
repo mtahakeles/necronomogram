@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Every engine module gets a property",
+      "description": "When the agent creates a new engine file, ask it to make sure at least one property-based test covers it and names the requirement it validates.",
+      "trigger": "PostFileCreate",
+      "matcher": "src[\\\\/]engine[\\\\/].*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new engine file was just created: {{filePath}}. Check tests/properties/ for a fast-check property that exercises the public functions of this file and starts with a '// Validates: <spec> Requirement <n>' comment. If none exists, write one now following .kiro/steering/testing.md (do not weaken tolerances to make it pass). If the file only contains types, reply 'types only, no property needed' and stop."
+      }
+    }
+  ]
+}

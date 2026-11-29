@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine property tests on save",
+      "description": "Every time the agent edits math or geometry code (or its tests), re-run the engine test suite so a wrong formula is caught within seconds, not at the end of the task.",
+      "trigger": "PostFileSave",
+      "matcher": "(src[\\\\/]engine|tests[\\\\/]properties)[\\\\/].*\\.ts$",
+      "action": { "type": "command", "command": "npm run test:engine --silent" },
+      "timeout": 180
+    }
+  ]
+}
