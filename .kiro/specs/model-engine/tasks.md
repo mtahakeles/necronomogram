@@ -83,8 +83,8 @@ Key design decisions carried into the tasks:
     `rm -rf` (use `rimraf` or Node scripts) (Req 1.8)
   - _Requirements: 1.1–1.13_
 
-- [ ] 2. Seeded PRNG — src/engine/random.ts
-  - [ ] 2.1 Implement mulberry32 seeded PRNG
+- [x] 2. Seeded PRNG — src/engine/random.ts
+  - [x] 2.1 Implement mulberry32 seeded PRNG
     - Export `mulberry32(seed: number): () => number` and a
       `shuffleInPlace<T>(arr: T[], rand: () => number): T[]` Fisher–Yates helper
       (used by CV fold assignment and, later, the Monte Carlo certificate)
@@ -93,14 +93,14 @@ Key design decisions carried into the tasks:
     - One-line JSDoc per export stating determinism guarantee (same seed → same
       sequence) (Req 7.3)
     - _Requirements: 7.2, 7.3, 7.5_
-  - [ ] 2.2 Write unit tests for the PRNG
+  - [x] 2.2 Write unit tests for the PRNG
     - Test in `tests/unit/random.test.ts`: identical seeds produce identical
       sequences; different seeds diverge; shuffle is a permutation; distribution
       sanity (values in [0, 1))
     - _Requirements: 7.5_
 
-- [ ] 3. Demo data pipeline — scripts/fetch-data.mjs
-  - [ ] 3.1 Implement the UCI Heart Disease fetch-and-convert script
+- [x] 3. Demo data pipeline — scripts/fetch-data.mjs
+  - [x] 3.1 Implement the UCI Heart Disease fetch-and-convert script
     - Download the processed Cleveland file of the UCI Heart Disease dataset
       (CC BY 4.0) using `node:https` (no curl, no bash redirection — Windows-safe)
       (Req 2.1)
@@ -116,7 +116,7 @@ Key design decisions carried into the tasks:
       delete or overwrite a previously fetched
       `public/data/heart-cleveland.csv` (Req 2.5)
     - _Requirements: 2.1–2.5_
-  - [ ] 3.2 Run the script and commit the bundled outputs
+  - [x] 3.2 Run the script and commit the bundled outputs
     - Execute `node scripts/fetch-data.mjs`; verify `public/data/heart-cleveland.csv`
       (header + 303 data rows; 6 rows contain a missing value in `ca` or `thal`,
       so 297 complete cases) and `public/data/CITATION.md`
@@ -124,13 +124,13 @@ Key design decisions carried into the tasks:
       failure path exits non-zero and leaves any existing file intact
     - _Requirements: 2.3, 2.5_
 
-- [ ] 4. Data layer — parse, typing, filter, design matrix
-  - [ ] 4.1 Implement src/engine/data/parse.ts
+- [x] 4. Data layer — parse, typing, filter, design matrix
+  - [x] 4.1 Implement src/engine/data/parse.ts
     - `parseCSV(csv: string): ParsedDataset` — papaparse wrapper with
       `header: true, skipEmptyLines: true, dynamicTyping: false`; all values stay
       strings, numeric interpretation deferred to matrix.ts (Req 3.1)
     - _Requirements: 3.1_
-  - [ ] 4.2 Implement src/engine/data/typing.ts
+  - [x] 4.2 Implement src/engine/data/typing.ts
     - `inferColumnType(values, userHint?)` and `typeColumns(dataset,
       selectedCols, hints)` classifying columns: binary = exactly 2 distinct
       non-missing values; categorical = non-numeric OR ≤ 8 distinct integer
@@ -139,12 +139,12 @@ Key design decisions carried into the tasks:
       first-occurrence order; `levels[0]` is the treatment-coding reference level
       (Req 3.7)
     - _Requirements: 3.2, 3.7_
-  - [ ] 4.3 Implement src/engine/data/filter.ts
+  - [x] 4.3 Implement src/engine/data/filter.ts
     - `completeCaseFilter(rows, selectedCols)` dropping any row with
       `undefined`, empty string, or `"?"` in any selected column; return filtered
       rows and the dropped count (Req 3.3, Req 3.4, Req 3.10)
     - _Requirements: 3.3, 3.4, 3.10_
-  - [ ] 4.4 Implement src/engine/data/matrix.ts
+  - [x] 4.4 Implement src/engine/data/matrix.ts
     - `buildDesignMatrix(rows, typedCols, outcomeName): DesignMatrix` — column 0
       intercept of 1s; raw `parseFloat` value for continuous predictors; numeric
       binary predictors whose two values are exactly `0` and `1` kept as a single
@@ -160,7 +160,7 @@ Key design decisions carried into the tasks:
     - Guarantee `X.length === y.length` — dropped rows remove outcome and all
       predictors together (Req 3.10)
     - _Requirements: 3.5, 3.6, 3.8, 3.9, 3.10_
-  - [ ] 4.5 Write property test for CSV robustness
+  - [x] 4.5 Write property test for CSV robustness
     - **Property 4: CSV robustness — no NaN in design matrix** (design
       Correctness Properties §4)
     - Test file: `tests/properties/csv-robustness.test.ts` — generate arbitrary
@@ -168,7 +168,7 @@ Key design decisions carried into the tasks:
       parse→filter→matrix pipeline; assert all cells finite and
       `X.length === y.length`
     - **Validates: Requirements 3.4, 3.9, 3.10**
-  - [ ] 4.6 Write unit tests for the data layer
+  - [x] 4.6 Write unit tests for the data layer
     - `tests/unit/parse-csv.test.ts` — known CSV strings, row count, column
       names; `tests/unit/column-typing.test.ts` — known distinct-value counts;
       `tests/unit/complete-case.test.ts` — controlled missing-value scenarios

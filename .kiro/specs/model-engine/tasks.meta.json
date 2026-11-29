@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.5 Write property test for CSV robustness": {
+      "status": "passed",
+      "lastRunTimestamp": 1795954806169
+    }
+  },
   "executionHistory": {
     "1. Project scaffold, npm scripts, and Kiro hooks": [
       {
@@ -11,6 +16,147 @@
         "executionId": "a5a8de72-18dd-42b9-aa42-71b87882f347",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1795952080421
+      }
+    ],
+    "2.1 Implement mulberry32 seeded PRNG": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952693559
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952758450
+      }
+    ],
+    "3.1 Implement the UCI Heart Disease fetch-and-convert script": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952695647
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952761763
+      }
+    ],
+    "2.2 Write unit tests for the PRNG": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952764465
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952991734
+      }
+    ],
+    "3.2 Run the script and commit the bundled outputs": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952767151
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952994569
+      }
+    ],
+    "2. Seeded PRNG — src/engine/random.ts": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952991926
+      }
+    ],
+    "3. Demo data pipeline — scripts/fetch-data.mjs": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952994650
+      }
+    ],
+    "4.1 Implement src/engine/data/parse.ts": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952997245
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954117452
+      }
+    ],
+    "4.2 Implement src/engine/data/typing.ts": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795952999589
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954119772
+      }
+    ],
+    "4.3 Implement src/engine/data/filter.ts": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795953002096
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954122349
+      }
+    ],
+    "4.4 Implement src/engine/data/matrix.ts": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795953004677
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954124727
+      }
+    ],
+    "4.5 Write property test for CSV robustness": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954128381
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954818073
+      }
+    ],
+    "4.6 Write unit tests for the data layer": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954131255
+      },
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954821848
+      }
+    ],
+    "4. Data layer — parse, typing, filter, design matrix": [
+      {
+        "executionId": "d10b47a9-8905-4c89-9b6e-59d607dddc82",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795954821963
       }
     ]
   }
