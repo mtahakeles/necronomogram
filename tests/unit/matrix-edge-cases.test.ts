@@ -315,3 +315,61 @@ describe("intercept column", () => {
     }
   });
 });
+
+// ------------------------------------------------------------------ numeric binary "0.0"/"1.0" regression
+
+describe('numeric binary with decimal notation "0.0"/"1.0" — stays single column', () => {
+  it('"0.0"/"1.0" binary column is treated as numeric 0/1, not dummy-encoded', () => {
+    const rows: RawRow[] = [
+      row({ sex: "0.0", y: "2.0" }),
+      row({ sex: "1.0", y: "3.0" }),
+      row({ sex: "0.0", y: "1.5" }),
+      row({ sex: "1.0", y: "4.0" }),
+    ];
+    const typedCols: TypedColumn[] = [
+      { name: "sex", type: "binary", binaryValues: ["0.0", "1.0"] },
+      { name: "y", type: "continuous" },
+    ];
+    const dm = buildDesignMatrix(rows, typedCols, "y");
+
+    // Should be intercept + 1 column (not a dummy pair)
+    expect(dm.columns).toHaveLength(2);
+    expect(dm.columns[1]!.level).toBeUndefined();
+
+    // Values must be numeric 0 and 1, not NaN
+    const sexVals = col(dm.X, 1);
+    expect(sexVals).toEqual([0, 1, 0, 1]);
+    for (const v of sexVals) expect(Number.isFinite(v)).toBe(true);
+  });
+
+  it('"1.0"/"0.0" (inverted frequency order) still maps 0.0›0, 1.0›1', () => {
+    const rows: RawRow[] = [
+      row({ flag: "1.0", y: "1.0" }),
+      row({ flag: "0.0", y: "2.0" }),
+      row({ flag: "1.0", y: "3.0" }),
+    ];
+    // "1.0" appears first/more › binaryValues[0]="1.0", binaryValues[1]="0.0"
+    const typedCols: TypedColumn[] = [
+      { name: "flag", type: "binary", binaryValues: ["1.0", "0.0"] },
+      { name: "y", type: "continuous" },
+    ];
+    const dm = buildDesignMatrix(rows, typedCols, "y");
+    expect(dm.columns).toHaveLength(2);
+    expect(dm.columns[1]!.level).toBeUndefined();
+    // parseFloat("1.0") = 1, parseFloat("0.0") = 0 — values must be finite
+    const flagVals = col(dm.X, 1);
+    for (const v of flagVals) expect(Number.isFinite(v)).toBe(true);
+    expect(flagVals).toEqual([1, 0, 1]);
+  });
+
+  it('"0"/"1" (integer strings) still works after the fix', () => {
+    const rows: RawRow[] = [row({ x: "0", y: "5" }), row({ x: "1", y: "10" })];
+    const typedCols: TypedColumn[] = [
+      { name: "x", type: "binary", binaryValues: ["0", "1"] },
+      { name: "y", type: "continuous" },
+    ];
+    const dm = buildDesignMatrix(rows, typedCols, "y");
+    expect(dm.columns).toHaveLength(2);
+    expect(col(dm.X, 1)).toEqual([0, 1]);
+  });
+});

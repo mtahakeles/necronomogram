@@ -53,9 +53,10 @@ function engineError(
  * Key design decision: Property 1 (logistic closed form) depends on this.
  */
 function isNumericBinary(binaryValues: [string, string]): boolean {
-  const a = binaryValues[0].trim();
-  const b = binaryValues[1].trim();
-  return (a === "0" && b === "1") || (a === "1" && b === "0");
+  const a = Number(binaryValues[0].trim());
+  const b = Number(binaryValues[1].trim());
+  // Accepts "0", "0.0", "1", "1.0" etc. — compares numerically, not by string identity.
+  return Number.isFinite(a) && Number.isFinite(b) && ((a === 0 && b === 1) || (a === 1 && b === 0));
 }
 
 // ------------------------------------------------------------------ main export

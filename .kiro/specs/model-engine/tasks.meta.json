@@ -158,6 +158,25 @@
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1795954821963
       }
+    ],
+    "5.1 Implement Householder QR (src/engine/fit/qr.ts)": [
+      {
+        "executionId": "f4a73e66-e5f1-4bc0-8a75-cdccdf9dc567",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795956650841
+      },
+      {
+        "executionId": "f4a73e66-e5f1-4bc0-8a75-cdccdf9dc567",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795956756278
+      }
+    ],
+    "5.2 Implement Cholesky (src/engine/fit/cholesky.ts)": [
+      {
+        "executionId": "f4a73e66-e5f1-4bc0-8a75-cdccdf9dc567",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1795956653553
+      }
     ]
   }
 }

@@ -177,7 +177,7 @@ Key design decisions carried into the tasks:
     - _Requirements: 3.1–3.10_
 
 - [ ] 5. Linear algebra helpers — fit/qr.ts, fit/cholesky.ts
-  - [ ] 5.1 Implement Householder QR (src/engine/fit/qr.ts)
+  - [x] 5.1 Implement Householder QR (src/engine/fit/qr.ts)
     - `householderQR(X, y)` computing the reduced QR factorization without ever
       forming or inverting `XᵀX` (Req 4.1); back-solve `β = R⁻¹Qᵀy` by
       triangular back-substitution (`solveTriangular`)
@@ -186,7 +186,7 @@ Key design decisions carried into the tasks:
       `INSUFFICIENT_DATA`
     - Matrices as `Float64Array[]` row-major; pure functions, one-line JSDoc
     - _Requirements: 4.1, 4.7_
-  - [ ] 5.2 Implement Cholesky (src/engine/fit/cholesky.ts)
+  - [-] 5.2 Implement Cholesky (src/engine/fit/cholesky.ts)
     - `cholesky(A)` — Cholesky-Banachiewicz, returns `null` when not positive
       definite (any diagonal `L[j][j] ≤ 0`); `choleskyForwardBack(L, b)`
       solving via forward/back substitution
