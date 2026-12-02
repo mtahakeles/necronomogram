@@ -3,6 +3,22 @@
     "4.5 Write property test for CSV robustness": {
       "status": "passed",
       "lastRunTimestamp": 1795954806169
+    },
+    "6.2 Write property test for OLS normal equations": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216104411
+    },
+    "6.3 Write property tests for apparent labelling and determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796215833654
+    },
+    "7.4 Write property test for expit/logit round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217524957
+    },
+    "7.3 Write property test for the logistic 2×2 closed form": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217553521
     }
   },
   "executionHistory": {
@@ -176,6 +192,216 @@
         "executionId": "f4a73e66-e5f1-4bc0-8a75-cdccdf9dc567",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1795956653553
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796214780993
+      }
+    ],
+    "5.3 Write unit tests for the linear algebra helpers": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796214796777
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215184700
+      }
+    ],
+    "5. Linear algebra helpers — fit/qr.ts, fit/cholesky.ts": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215184948
+      }
+    ],
+    "6.1 Implement the OLS orchestrator": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215199950
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215384358
+      }
+    ],
+    "6.2 Write property test for OLS normal equations": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215396050
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216453908
+      }
+    ],
+    "6.3 Write property tests for apparent labelling and determinism": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215400638
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216453548
+      }
+    ],
+    "6.4 Write unit tests for OLS": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215404463
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216454311
+      }
+    ],
+    "7.1 Implement IRLS / Newton–Raphson (src/engine/fit/logistic.ts)": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796215409403
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216454847
+      }
+    ],
+    "6. OLS fit and linear metrics — fit/ols.ts": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216454573
+      }
+    ],
+    "7.2 Implement the separation check (src/engine/fit/separation.ts)": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796216503544
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796217438212
+      }
+    ],
+    "7.3 Write property test for the logistic 2×2 closed form": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796217457525
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218358509
+      }
+    ],
+    "7.4 Write property test for expit/logit round trip": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796217457804
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218357615
+      }
+    ],
+    "7.5 Write unit tests for logistic convergence and separation": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796217457965
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218357972
+      }
+    ],
+    "8.1 Implement AUC, Brier, EPV": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796217458115
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218358952
+      }
+    ],
+    "7. Logistic fit and separation check — fit/logistic.ts, fit/separation.ts": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218358711
+      }
+    ],
+    "8.2 Implement 5-fold cross-validation": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218405423
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218856061
+      }
+    ],
+    "8.3 Wire metrics into the fit results": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796218876461
+      },
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796219051025
+      }
+    ],
+    "8.5 Write unit tests for metrics": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796219073139
+      }
+    ],
+    "8.4 Write property tests for metrics": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796219073742
+      }
+    ],
+    "9.1 Implement src/engine/index.ts": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796219074175
+      }
+    ],
+    "9.2 Review and complete tests/properties/arbitraries.ts (created in task 1)": [
+      {
+        "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796219074310
       }
     ]
   }

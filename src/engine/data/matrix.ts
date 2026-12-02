@@ -18,6 +18,11 @@ export interface DesignMatrix {
   droppedRows: number;
   /** Column descriptors for X (index 0 = intercept). */
   columns: Array<{ name: string; level?: string }>;
+  /**
+   * When the outcome is binary, the RAW outcome value mapped to 1.0
+   * (binaryValues[1]); absent for continuous outcomes. Requirement 3.5.
+   */
+  positiveClass?: string;
 }
 
 /**
@@ -55,7 +60,7 @@ function engineError(
 function isNumericBinary(binaryValues: [string, string]): boolean {
   const a = Number(binaryValues[0].trim());
   const b = Number(binaryValues[1].trim());
-  // Accepts "0", "0.0", "1", "1.0" etc. � compares numerically, not by string identity.
+  // Accepts "0", "0.0", "1", "1.0" etc. � compares numerically, not by string identity.
   return Number.isFinite(a) && Number.isFinite(b) && ((a === 0 && b === 1) || (a === 1 && b === 0));
 }
 
@@ -135,6 +140,12 @@ export function buildDesignMatrix(
   const X: Float64Array[] = Array.from({ length: n }, () => new Float64Array(p));
   const y = new Float64Array(n);
 
+  // ---- Outcome mapping (hoisted; Req 3.5: show the user which value is 1) ----
+  // binaryValues[0] → 0.0, binaryValues[1] → 1.0; positiveClass records the
+  // RAW outcome value mapped to 1 so LogisticResult can report it.
+  const outcomeBv1 = outcomeCol.type === "binary" ? outcomeCol.binaryValues![1] : undefined;
+  const positiveClass = outcomeBv1;
+
   // ---- Fill X (row-major) and y ----
   for (let i = 0; i < n; i++) {
     const row = rows[i]!;
@@ -190,9 +201,8 @@ export function buildDesignMatrix(
       ? (row[outcomeName] as string)
       : undefined;
     if (outcomeCol.type === "binary") {
-      const bv = outcomeCol.binaryValues!;
       // binaryValues[0] → 0.0, binaryValues[1] → 1.0
-      y[i] = rawOutcome === bv[1] ? 1.0 : 0.0;
+      y[i] = rawOutcome === outcomeBv1 ? 1.0 : 0.0;
     } else {
       // continuous
       const v = parseFloat(rawOutcome ?? "");
@@ -225,5 +235,5 @@ export function buildDesignMatrix(
     }
   }
 
-  return { X, y, droppedRows, columns };
+  return { X, y, droppedRows, columns, positiveClass };
 }

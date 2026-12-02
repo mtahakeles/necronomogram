@@ -318,7 +318,7 @@ describe("intercept column", () => {
 
 // ------------------------------------------------------------------ numeric binary "0.0"/"1.0" regression
 
-describe('numeric binary with decimal notation "0.0"/"1.0" — stays single column', () => {
+describe('numeric binary with decimal notation "0.0"/"1.0" ï¿½ stays single column', () => {
   it('"0.0"/"1.0" binary column is treated as numeric 0/1, not dummy-encoded', () => {
     const rows: RawRow[] = [
       row({ sex: "0.0", y: "2.0" }),
@@ -342,13 +342,13 @@ describe('numeric binary with decimal notation "0.0"/"1.0" — stays single column
     for (const v of sexVals) expect(Number.isFinite(v)).toBe(true);
   });
 
-  it('"1.0"/"0.0" (inverted frequency order) still maps 0.0›0, 1.0›1', () => {
+  it('"1.0"/"0.0" (inverted frequency order) still maps 0.0ï¿½0, 1.0ï¿½1', () => {
     const rows: RawRow[] = [
       row({ flag: "1.0", y: "1.0" }),
       row({ flag: "0.0", y: "2.0" }),
       row({ flag: "1.0", y: "3.0" }),
     ];
-    // "1.0" appears first/more › binaryValues[0]="1.0", binaryValues[1]="0.0"
+    // "1.0" appears first/more ï¿½ binaryValues[0]="1.0", binaryValues[1]="0.0"
     const typedCols: TypedColumn[] = [
       { name: "flag", type: "binary", binaryValues: ["1.0", "0.0"] },
       { name: "y", type: "continuous" },
@@ -356,7 +356,7 @@ describe('numeric binary with decimal notation "0.0"/"1.0" — stays single column
     const dm = buildDesignMatrix(rows, typedCols, "y");
     expect(dm.columns).toHaveLength(2);
     expect(dm.columns[1]!.level).toBeUndefined();
-    // parseFloat("1.0") = 1, parseFloat("0.0") = 0 — values must be finite
+    // parseFloat("1.0") = 1, parseFloat("0.0") = 0 ï¿½ values must be finite
     const flagVals = col(dm.X, 1);
     for (const v of flagVals) expect(Number.isFinite(v)).toBe(true);
     expect(flagVals).toEqual([1, 0, 1]);
@@ -371,5 +371,40 @@ describe('numeric binary with decimal notation "0.0"/"1.0" — stays single column
     const dm = buildDesignMatrix(rows, typedCols, "y");
     expect(dm.columns).toHaveLength(2);
     expect(col(dm.X, 1)).toEqual([0, 1]);
+  });
+});
+
+// ------------------------------------------------------------------ positiveClass wiring (Req 3.5)
+
+describe("positiveClass on the design matrix", () => {
+  it("binary outcome records the RAW value mapped to 1 (binaryValues[1])", () => {
+    const rows: RawRow[] = [
+      row({ x: "1", y: "absent" }),
+      row({ x: "2", y: "present" }),
+      row({ x: "3", y: "absent" }),
+      row({ x: "4", y: "present" }),
+    ];
+    const typedCols: TypedColumn[] = [
+      { name: "x", type: "continuous" },
+      { name: "y", type: "binary", binaryValues: ["absent", "present"] },
+    ];
+    const dm = buildDesignMatrix(rows, typedCols, "y");
+    expect(dm.positiveClass).toBe("present");
+    // and the mapping itself: present â†’ 1, absent â†’ 0
+    expect(Array.from(dm.y)).toEqual([0, 1, 0, 1]);
+  });
+
+  it("continuous outcome leaves positiveClass undefined", () => {
+    const rows: RawRow[] = [
+      row({ x: "1", y: "2.0" }),
+      row({ x: "2", y: "3.0" }),
+      row({ x: "3", y: "1.5" }),
+    ];
+    const typedCols: TypedColumn[] = [
+      { name: "x", type: "continuous" },
+      { name: "y", type: "continuous" },
+    ];
+    const dm = buildDesignMatrix(rows, typedCols, "y");
+    expect(dm.positiveClass).toBeUndefined();
   });
 });

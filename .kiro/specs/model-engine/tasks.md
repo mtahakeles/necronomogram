@@ -176,7 +176,7 @@ Key design decisions carried into the tasks:
       column, non-numeric binary gets dummies, `?`/empty/undefined dropped
     - _Requirements: 3.1–3.10_
 
-- [ ] 5. Linear algebra helpers — fit/qr.ts, fit/cholesky.ts
+- [x] 5. Linear algebra helpers — fit/qr.ts, fit/cholesky.ts
   - [x] 5.1 Implement Householder QR (src/engine/fit/qr.ts)
     - `householderQR(X, y)` computing the reduced QR factorization without ever
       forming or inverting `XᵀX` (Req 4.1); back-solve `β = R⁻¹Qᵀy` by
@@ -186,21 +186,21 @@ Key design decisions carried into the tasks:
       `INSUFFICIENT_DATA`
     - Matrices as `Float64Array[]` row-major; pure functions, one-line JSDoc
     - _Requirements: 4.1, 4.7_
-  - [-] 5.2 Implement Cholesky (src/engine/fit/cholesky.ts)
+  - [x] 5.2 Implement Cholesky (src/engine/fit/cholesky.ts)
     - `cholesky(A)` — Cholesky-Banachiewicz, returns `null` when not positive
       definite (any diagonal `L[j][j] ≤ 0`); `choleskyForwardBack(L, b)`
       solving via forward/back substitution
     - Callers treat `null` as near-separation and bail gracefully — no NaN
       propagation (Req 5.8)
     - _Requirements: 5.1, 5.8_
-  - [ ] 5.3 Write unit tests for the linear algebra helpers
+  - [x] 5.3 Write unit tests for the linear algebra helpers
     - `tests/unit/qr-cholesky.test.ts`: QR on known matrices (β recovered
       exactly for well-conditioned X); rank-deficient input → `RANK_DEFICIENT`;
       non-PD matrix → `cholesky` returns `null`; `n ≤ p` → `INSUFFICIENT_DATA`
     - _Requirements: 4.1, 4.7, 5.1_
 
-- [ ] 6. OLS fit and linear metrics — fit/ols.ts
-  - [ ] 6.1 Implement the OLS orchestrator
+- [x] 6. OLS fit and linear metrics — fit/ols.ts
+  - [x] 6.1 Implement the OLS orchestrator
     - Call `householderQR` → β, R; residuals `e = y − Xβ`;
       `σ² = RSS/(n−p)` with p = number of design-matrix columns (Req 4.2)
     - Recover `diag((XᵀX)⁻¹)` via back-solving identity columns against R
@@ -212,13 +212,13 @@ Key design decisions carried into the tasks:
       `cvSeed` stored in the result for later certificate reproduction
     - Return `OlsResult | EngineError` following the design interfaces
     - _Requirements: 4.1–4.7_
-  - [ ] 6.2 Write property test for OLS normal equations
+  - [x] 6.2 Write property test for OLS normal equations
     - **Property 2: OLS normal equations** (design Correctness Properties §2)
     - Test file: `tests/properties/ols-normal-equations.test.ts` — `datasetArb`
       with full-rank X (checked during generation); call `fitOLS`; compute
       `‖Xᵀe‖∞ / ‖X‖_F` and assert < 1e-8
     - **Validates: Requirements 4.1, 4.6**
-  - [ ] 6.3 Write property tests for apparent labelling and determinism
+  - [x] 6.3 Write property tests for apparent labelling and determinism
     - **Property 5: Apparent metric labelling invariant** — test file
       `tests/properties/apparent-metric-labels.test.ts` (OLS half): every
       in-sample metric key contains `apparent`
@@ -227,14 +227,14 @@ Key design decisions carried into the tasks:
       twice with the same seed, assert deep-equal
       `coefficients`, `metrics`, `droppedRows`
     - **Validates: Requirements 4.5, 7.5**
-  - [ ] 6.4 Write unit tests for OLS
+  - [x] 6.4 Write unit tests for OLS
     - `tests/unit/ols-known-values.test.ts` — simple 2-variable OLS with
       analytically known β, SE, R²; rank-deficient → `RANK_DEFICIENT`;
       `n ≤ p` → `INSUFFICIENT_DATA`
     - _Requirements: 4.2, 4.3, 4.7_
 
-- [ ] 7. Logistic fit and separation check — fit/logistic.ts, fit/separation.ts
-  - [ ] 7.1 Implement IRLS / Newton–Raphson (src/engine/fit/logistic.ts)
+- [x] 7. Logistic fit and separation check — fit/logistic.ts, fit/separation.ts
+  - [x] 7.1 Implement IRLS / Newton–Raphson (src/engine/fit/logistic.ts)
     - Start at β = 0; iterate `β ← β + (XᵀWX)⁻¹ Xᵀ(y − μ)` with
       `W = diag(μ(1−μ))`, solving each step via Cholesky (Req 5.1)
     - Convergence: `max|Δβ| < 1e-8` or relative deviance change `< 1e-10`;
@@ -248,7 +248,7 @@ Key design decisions carried into the tasks:
       flag rather than emit NaN (design Error Handling)
     - Standard errors from `(XᵀWX)⁻¹` at convergence (Req 5.5)
     - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6, 5.8, 5.9_
-  - [ ] 7.2 Implement the separation check (src/engine/fit/separation.ts)
+  - [x] 7.2 Implement the separation check (src/engine/fit/separation.ts)
     - `checkSeparation(beta, X)`: standardize each predictor column (excluding
       intercept) to unit variance; flag if any `|b_j_standardized| > 50` (Req
       5.4, Standardized Scale)
@@ -258,7 +258,7 @@ Key design decisions carried into the tasks:
       `"complete or quasi-complete separation: estimates are unreliable"` (Req
       5.4)
     - _Requirements: 5.4_
-  - [ ] 7.3 Write property test for the logistic 2×2 closed form
+  - [x] 7.3 Write property test for the logistic 2×2 closed form
     - **Property 1: Logistic 2×2 closed form** (design Correctness
       Properties §1)
     - Test file: `tests/properties/logistic-closed-form.test.ts` — `table2x2Arb`
@@ -266,13 +266,13 @@ Key design decisions carried into the tasks:
       decision), call `fitLogistic`, assert intercept = `log(n₀₁/n₀₀)` and
       slope = `log((n₁₁·n₀₀)/(n₁₀·n₀₁))` within absolute tolerance 1e-7
     - **Validates: Requirements 5.1, 5.7**
-  - [ ] 7.4 Write property test for expit/logit round trip
+  - [x] 7.4 Write property test for expit/logit round trip
     - **Property 3: expit/logit round trip** (design Correctness Properties §3)
     - Test file: `tests/properties/expit-logit-roundtrip.test.ts` — `zArb`
       draws z in [−30, 30]; assert `logit(expit(z))` within 1e-9 of z and
       `expit(z)` strictly inside (0, 1)
     - **Validates: Requirements 5.6**
-  - [ ] 7.5 Write unit tests for logistic convergence and separation
+  - [x] 7.5 Write unit tests for logistic convergence and separation
     - `tests/unit/logistic-convergence.test.ts` — convergence on well-behaved
       data; error on 50-iteration timeout; `tests/unit/separation-check.test.ts`
       — large standardized coefficients and extreme fitted μ trigger the flag;
@@ -280,7 +280,7 @@ Key design decisions carried into the tasks:
     - _Requirements: 5.3, 5.4, 5.9_
 
 - [ ] 8. Model quality metrics — fit/metrics.ts
-  - [ ] 8.1 Implement AUC, Brier, EPV
+  - [x] 8.1 Implement AUC, Brier, EPV
     - `computeAUC(probs, labels)` by the Mann–Whitney formulation, O(n log n)
       via sort with tie handling `0.5 · I(p_i = p_j)` (Req 6.1)
     - `computeBrier(probs, labels) = Σ(pᵢ − yᵢ)²/n`, labelled apparent (Req 6.3)
@@ -290,7 +290,7 @@ Key design decisions carried into the tasks:
     - Every in-sample metric key contains `apparent`; every number is computed
       from data and fit, no hard-coded values (Req 6.5, Req 6.6)
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6_
-  - [ ] 8.2 Implement 5-fold cross-validation
+  - [x] 8.2 Implement 5-fold cross-validation
     - `computeCV_OLS(dm, seed)`: shuffle once with the seeded PRNG (not
       stratified), 5 folds, fit on 4 / predict on 1, accumulate RMSE (Req 4.4)
     - `computeCV_Logistic(dm, seed)`: stratified folds — separate positive and
@@ -301,12 +301,12 @@ Key design decisions carried into the tasks:
       succeed the CV metric is `null` (key design decision)
     - Deterministic: same seed → same folds (Req 7.5)
     - _Requirements: 4.4, 6.2, 7.5_
-  - [ ] 8.3 Wire metrics into the fit results
+  - [x] 8.3 Wire metrics into the fit results
     - `fitOLS` and `fitLogistic` populate their metric objects from
       `metrics.ts`; apparent keys carry `apparent`; logistic results carry EPV
       and `lowEpvWarning`; both carry `cvSeed`
     - _Requirements: 4.3, 4.4, 4.5, 6.1–6.6_
-  - [ ] 8.4 Write property tests for metrics
+  - [-] 8.4 Write property tests for metrics
     - **Property 5: Apparent metric labelling invariant** — test file
       `tests/properties/apparent-metric-labels.test.ts` (logistic half): every
       in-sample metric key contains `apparent`
@@ -314,7 +314,7 @@ Key design decisions carried into the tasks:
       `tests/properties/deterministic-fit.test.ts` (logistic half): run
       `fitLogistic` twice with the same seed, assert deep-equal
     - **Validates: Requirements 4.5, 6.5, 7.5**
-  - [ ] 8.5 Write unit tests for metrics
+  - [-] 8.5 Write unit tests for metrics
     - `tests/unit/auc-brute-force.test.ts` — small dataset, AUC verified by
       brute-force O(n²) comparison; Brier on hand-computed example; EPV with
       290 events / 10 non-events gives 10 as the effective class size (key
@@ -322,7 +322,7 @@ Key design decisions carried into the tasks:
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
 - [ ] 9. Public API and shared arbitraries
-  - [ ] 9.1 Implement src/engine/index.ts
+  - [-] 9.1 Implement src/engine/index.ts
     - Re-export `parseCSV`, `typeColumns`, `completeCaseFilter`,
       `buildDesignMatrix`, `fitOLS`, `fitLogistic` plus all public types
       (`ParsedDataset`, `TypedColumn`, `ColumnType`, `DesignMatrix`,
