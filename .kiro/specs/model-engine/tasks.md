@@ -279,7 +279,7 @@ Key design decisions carried into the tasks:
       `safeForNomogram` false when flagged
     - _Requirements: 5.3, 5.4, 5.9_
 
-- [ ] 8. Model quality metrics — fit/metrics.ts
+- [x] 8. Model quality metrics — fit/metrics.ts
   - [x] 8.1 Implement AUC, Brier, EPV
     - `computeAUC(probs, labels)` by the Mann–Whitney formulation, O(n log n)
       via sort with tie handling `0.5 · I(p_i = p_j)` (Req 6.1)
@@ -306,7 +306,7 @@ Key design decisions carried into the tasks:
       `metrics.ts`; apparent keys carry `apparent`; logistic results carry EPV
       and `lowEpvWarning`; both carry `cvSeed`
     - _Requirements: 4.3, 4.4, 4.5, 6.1–6.6_
-  - [-] 8.4 Write property tests for metrics
+  - [x] 8.4 Write property tests for metrics
     - **Property 5: Apparent metric labelling invariant** — test file
       `tests/properties/apparent-metric-labels.test.ts` (logistic half): every
       in-sample metric key contains `apparent`
@@ -314,15 +314,15 @@ Key design decisions carried into the tasks:
       `tests/properties/deterministic-fit.test.ts` (logistic half): run
       `fitLogistic` twice with the same seed, assert deep-equal
     - **Validates: Requirements 4.5, 6.5, 7.5**
-  - [-] 8.5 Write unit tests for metrics
+  - [x] 8.5 Write unit tests for metrics
     - `tests/unit/auc-brute-force.test.ts` — small dataset, AUC verified by
       brute-force O(n²) comparison; Brier on hand-computed example; EPV with
       290 events / 10 non-events gives 10 as the effective class size (key
       design decision); stratified CV determinism
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 9. Public API and shared arbitraries
-  - [-] 9.1 Implement src/engine/index.ts
+- [x] 9. Public API and shared arbitraries
+  - [x] 9.1 Implement src/engine/index.ts
     - Re-export `parseCSV`, `typeColumns`, `completeCaseFilter`,
       `buildDesignMatrix`, `fitOLS`, `fitLogistic` plus all public types
       (`ParsedDataset`, `TypedColumn`, `ColumnType`, `DesignMatrix`,
@@ -335,14 +335,14 @@ Key design decisions carried into the tasks:
     - Fit and parse failures return descriptive typed errors — no silent
       fallbacks (Req 7.4)
     - _Requirements: 7.1–7.4_
-  - [ ] 9.2 Review and complete tests/properties/arbitraries.ts (created in task 1)
+  - [x] 9.2 Review and complete tests/properties/arbitraries.ts (created in task 1)
     - Shared fast-check generators per the design: `finiteDouble(lo, hi)`,
       `coeffArb` (|b| ≥ 1e-6 in [−5, 5]), `kArb` (1–6), `predictorRangeArb`
       (width ≥ 1e-3), `datasetArb` (n 50–400, k 1–6, X full-rank checked in
       generation), `table2x2Arb` (all cells 1–100), `zArb` (−30 to 30)
     - _Requirements: 4.6, 5.7, 5.6 (test infrastructure supporting those
       properties)_
-  - [ ] 9.3 Write API-level unit tests
+  - [x] 9.3 Write API-level unit tests
     - `tests/unit/engine-api.test.ts`: public API exports exist and are typed;
       error paths (`BAD_OUTCOME`, `RANK_DEFICIENT`, `NOT_CONVERGED`,
       `INSUFFICIENT_DATA`, `PARSE_ERROR`) all reachable with descriptive
@@ -350,8 +350,8 @@ Key design decisions carried into the tasks:
       touch `window`/`document`
     - _Requirements: 7.1, 7.2, 7.4_
 
-- [ ] 10. Full property and unit test suite wired
-  - [ ] 10.1 Complete all seven property test files
+- [x] 10. Full property and unit test suite wired
+  - [x] 10.1 Complete all seven property test files
     - Ensure all of `tests/properties/` exists and passes:
       `logistic-closed-form.test.ts` (Property 1, Req 5.1/5.7),
       `ols-normal-equations.test.ts` (Property 2, Req 4.1/4.6),
@@ -367,7 +367,7 @@ Key design decisions carried into the tasks:
       code 2 on protected writes and 0 otherwise (fail-open cases: empty stdin,
       invalid JSON → 0)
     - _Requirements: 1.10, 1.11, 3.9, 4.6, 5.6, 5.7, 6.5, 7.5_
-  - [ ] 10.2 Complete all unit test files
+  - [x] 10.2 Complete all unit test files
     - Ensure `tests/unit/` covers: `parse-csv`, `column-typing`,
       `complete-case`, `ols-known-values`, `logistic-convergence`,
       `separation-check`, `auc-brute-force`, `hook-guard-examples` (empty stdin
@@ -377,14 +377,14 @@ Key design decisions carried into the tasks:
       Windows (PowerShell/cmd compatible)
     - _Requirements: 1.10, 1.12, 3.x, 4.x, 5.x, 6.x, 7.x (error and edge
       paths)_
-  - [ ] 10.3 Wire the demo dataset into an engine integration test
+  - [x] 10.3 Wire the demo dataset into an engine integration test
     - `tests/unit/heart-cleveland.test.ts` (optional if the dataset was
       fetched in task 3.2): load `public/data/heart-cleveland.csv` through the
       public API, type columns, run `fitLogistic` with `disease` as outcome and
       3–6 predictors, assert convergence, finite coefficients, apparent AUC in
       [0.5, 1], and EPV reported; skip gracefully when the CSV is absent
     - _Requirements: 2.4, 3.1–3.10, 5.1–5.9, 6.1–6.6_
-  - [ ] 10.4 Final wiring and full verification
+  - [x] 10.4 Final wiring and full verification
     - Run `npm run build`, `npm run test:engine`, and `npm run verify`
       (`cross-env FC_RUNS=1000 vitest run`); all must pass with zero TypeScript
       errors, zero lint errors, and all property + unit tests green

@@ -381,6 +381,11 @@
         "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1796219073139
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796325941839
       }
     ],
     "8.4 Write property tests for metrics": [
@@ -388,6 +393,11 @@
         "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1796219073742
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796325941601
       }
     ],
     "9.1 Implement src/engine/index.ts": [
@@ -395,6 +405,11 @@
         "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1796219074175
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796325943069
       }
     ],
     "9.2 Review and complete tests/properties/arbitraries.ts (created in task 1)": [
@@ -402,6 +417,92 @@
         "executionId": "4e546fc8-1bf4-4c29-be9a-132b846f1ca1",
         "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
         "timestamp": 1796219074310
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796325944097
+      }
+    ],
+    "8. Model quality metrics — fit/metrics.ts": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796325941965
+      }
+    ],
+    "9.3 Write API-level unit tests": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326024561
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326536996
+      }
+    ],
+    "9. Public API and shared arbitraries": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326537223
+      }
+    ],
+    "10.1 Complete all seven property test files": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326537370
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326803914
+      }
+    ],
+    "10.2 Complete all unit test files": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796326804735
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796327150831
+      }
+    ],
+    "10.3 Wire the demo dataset into an engine integration test": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796327151568
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796327621443
+      }
+    ],
+    "10.4 Final wiring and full verification": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796327621633
+      },
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796328041656
+      }
+    ],
+    "10. Full property and unit test suite wired": [
+      {
+        "executionId": "5e412958-d2a6-4ec1-ad4e-d8ba3ebbfb32",
+        "chatSessionId": "sess_c9572057-be86-479b-b402-6998ee43f17e",
+        "timestamp": 1796328041902
       }
     ]
   }
