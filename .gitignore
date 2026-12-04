@@ -6,3 +6,4 @@ coverage/
 .DS_Store
 Thumbs.db
 # NOTE: the /.kiro directory must stay committed (hackathon rule). Never add it here.
+.claude/
