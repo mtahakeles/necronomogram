@@ -9,7 +9,7 @@
     "test": "vitest run",
     "test:engine": "vitest run --config vitest.engine.config.ts",
     "verify": "tsc --noEmit && eslint src tests && cross-env FC_RUNS=1000 vitest run",
-    "certificate": "node scripts/certificate-placeholder.mjs",
+    "certificate": "vite-node scripts/certificate-impl.ts",
     "hook:log": "node scripts/hook-log.mjs",
     "hook:guard": "node scripts/hook-guard.mjs"
   },

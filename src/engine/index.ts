@@ -71,3 +71,25 @@ export type FitResult = OlsResult | LogisticResult;
 export type FitOutcome = FitResult | EngineError;
 /** The union of model quality metrics attached to a fit result. */
 export type ModelMetrics = OlsMetrics | LogisticMetrics;
+
+// ------------------------------------------------------------------ nomogram + verify
+
+/** Build the validated nomogram model (contributions in logit or outcome units, ranges in raw units). */
+export { buildNomogramModel } from "./nomogram/model.js";
+export type { NomogramModel, PredictorSpec, NomogramModelOptions } from "./nomogram/model.js";
+/** Alignment nomogram layout in mm (y up from the bottom of each scale). */
+export { buildAlignmentLayout, combine, MIN_GAP } from "./nomogram/alignment.js";
+export type { AlignmentLayout, Scale, VariableScale } from "./nomogram/alignment.js";
+/** Points nomogram layout in mm (rows at y mm from the top, tick positions are x in mm). */
+export { buildPointsLayout, POINTS_AXIS_WIDTH } from "./nomogram/points.js";
+export type { PointsLayout, PointsRow } from "./nomogram/points.js";
+/** Tick type and helpers; positions in mm. */
+export type { Tick } from "./nomogram/ticks.js";
+/** Linear predictor, contributions and raw-row conversion (model units). */
+export { linearPredictor, contributionBounds, profileFromRow, SHEET_WIDTH, SHEET_HEIGHT } from "./nomogram/geometry.js";
+/** Geometric read-back: lines in mm and the reading on the prediction scale. */
+export { readBackAlignment, readBackPoints, alignmentMarkLabels, pointsMarkLabels } from "./verify/readback.js";
+export type { ReadBackResult, LineSegment, Profile, MarkOffsets } from "./verify/readback.js";
+/** Monte Carlo reading-error certificate (errors in percentage points for logistic models). */
+export { runCertificate, DEFAULT_SEED } from "./verify/certificate.js";
+export type { Certificate } from "./verify/certificate.js";
