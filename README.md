@@ -46,7 +46,7 @@ Property-based tests (fast-check, 1,000 runs per property in `npm run verify`) c
 
 ## Built with Kiro
 
-See [the Kiro write-up](docs/kiro.md) (TODO) and the `.kiro` folder: three specs, a bug fix spec, seven steering files, five hooks and a custom statistical reviewer agent.
+See [the Kiro write-up](docs/kiro.md) and the `.kiro` folder: three specs, a bug fix spec, seven steering files, five hooks and a custom statistical reviewer agent.
 
 ## Run it
 
