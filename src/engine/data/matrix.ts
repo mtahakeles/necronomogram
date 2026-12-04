@@ -37,7 +37,11 @@ export interface EngineError {
     | "SEPARATION"
     | "BAD_OUTCOME"
     | "PARSE_ERROR"
-    | "INSUFFICIENT_DATA";
+    | "INSUFFICIENT_DATA"
+    | "ZERO_RANGE"
+    | "DOES_NOT_FIT"
+    | "UNSUPPORTED_MODEL"
+    | "OUT_OF_RANGE";
   message: string;
 }
 

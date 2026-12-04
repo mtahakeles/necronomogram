@@ -1,0 +1,157 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Implement `buildNomogramModel`": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658260
+      },
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337667014
+      }
+    ],
+    "1.2 Add nomogram generators to `tests/properties/arbitraries.ts`": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658437
+      }
+    ],
+    "1.3 Write unit tests for the model input": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658561
+      }
+    ],
+    "2.1 Implement nice-number major ticks (1, 2, 5 × 10ⁿ), smallest step": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658667
+      }
+    ],
+    "2.2 Write property test for scale monotonicity": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658763
+      }
+    ],
+    "2.3 Write unit tests for tick labels and staggering": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658856
+      }
+    ],
+    "3.1 Implement `buildPointsLayout`: points per predictor, Total Points": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337658968
+      }
+    ],
+    "3.2 Write property test for the points round trip": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659090
+      }
+    ],
+    "4.1 Implement variable scales (`m_j = H / R_j`, `o_j = −m_j · min c_j`),": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659206
+      }
+    ],
+    "4.2 Write property test for the combining step": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659313
+      }
+    ],
+    "4.3 Write property test for alignment collinearity": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659401
+      }
+    ],
+    "4.4 Write property test for spacing and sheet fit": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659505
+      }
+    ],
+    "4.5 Write unit tests for the alignment layout": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659606
+      }
+    ],
+    "5.1 Implement `readBackAlignment` and `readBackPoints`: line segments": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659706
+      }
+    ],
+    "5.2 Write unit tests for the read-back": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659816
+      }
+    ],
+    "6.1 Implement `runCertificate`: N = 10,000 bootstrap profiles with the": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337659927
+      }
+    ],
+    "6.2 Write property test for certificate sanity": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337660027
+      }
+    ],
+    "6.3 Write unit test for bootstrap resampling on a tiny fixed dataset and seed": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337660108
+      }
+    ],
+    "7.1 Replace the placeholder: `scripts/certificate.mjs` runs the": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337660178
+      }
+    ],
+    "7.2 Export every new function and type from `src/engine/index.ts` with": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337660278
+      }
+    ],
+    "7.3 Run `npm run certificate` and `npm run verify`; both must pass and": [
+      {
+        "executionId": "992c6bd0-eb62-4a17-9730-5bde09b7b445",
+        "chatSessionId": "sess_b8d9eea5-d71a-4395-bedf-3d8a0d1bb253",
+        "timestamp": 1796337660364
+      }
+    ]
+  }
+}
