@@ -42,7 +42,7 @@ Property-based tests (fast-check, 1,000 runs per property in `npm run verify`) c
 - the certificate reports zero error at σ = 0 and its 95th percentile never decreases as σ grows;
 - the logistic slope with one binary predictor equals the log odds ratio of the 2×2 table; OLS residuals are orthogonal to X; CSV parsing never puts NaN in a design matrix.
 
-135 tests pass. Two of these properties found real problems during the build: a CSV column named `__proto__` that broke row objects, and a tolerance in our own spec that double precision cannot meet.
+136 tests pass. Two of these properties found real problems during the build: a CSV column named `__proto__` that broke row objects, and a tolerance in our own spec that double precision cannot meet.
 
 ## Built with Kiro
 

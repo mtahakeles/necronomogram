@@ -11,6 +11,7 @@ import {
 } from "../engine/index.js";
 import { analyse, certify, distinctValues, loadCsv, DEMO_LABELS, DEMO_PRESET, type Analysis } from "./pipeline.js";
 import { AlignmentChart, PointsChart } from "./Charts.js";
+import { About } from "./About.js";
 
 const pct = (p: number) => `${(100 * p).toFixed(1)}%`;
 
@@ -377,6 +378,10 @@ export function App() {
           </section>
         </>
       )}
+
+      <div className="no-print">
+        <About />
+      </div>
 
       <footer className="no-print">
         <p>
