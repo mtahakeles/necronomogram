@@ -4,7 +4,7 @@
 
 Necronomogram fits a logistic or linear regression in your browser and draws it as a printable A4 nomogram, both the classic points chart and the older alignment (straightedge) chart of Maurice d'Ocagne. It then prints something no other nomogram tool prints: a Monte Carlo certificate of reading error.
 
-Live demo: TODO(link) · Built for Kiroween 2026, Resurrection category.
+Live demo: https://mtahakeles.github.io/necronomogram/?demo · Built for Kiroween 2026, Resurrection category.
 
 ## Why
 
