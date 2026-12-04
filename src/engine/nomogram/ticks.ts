@@ -55,6 +55,7 @@ export function continuousTicks(
   const last = Math.floor(hi / step + 1e-9);
   for (let i = first; i <= last; i++) {
     const v = i * step;
+    if (v < lo || v > hi) continue;
     ticks.push({ value: v, position: valueToPosition(v), label: formatTick(v, step), major: true, side: "left" });
     const mid = v + step / 2;
     if (i < last && mid <= hi) {
